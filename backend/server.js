@@ -5,7 +5,8 @@ const mongoose = require("mongoose");
 const cors = require("cors");
 
 const authRoutes = require("./routes/auth");
-const userRoutes = require("./routes/user");    // NEW
+const userRoutes = require("./routes/user");
+const cycleRoutes = require("./routes/cycle");        
 
 const app = express();
 
@@ -13,7 +14,8 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
-app.use("/api/user", userRoutes);               // NEW
+app.use("/api/user", userRoutes);
+app.use("/api/cycle", cycleRoutes);                   
 
 app.get("/", (req, res) => {
   res.json({ message: "Cycle Tracker API is running" });
